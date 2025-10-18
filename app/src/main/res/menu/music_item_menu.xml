@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Faltava um espaço entre "item" e "android:id" aqui -->
+    <item
+        android:id="@+id/action_add_to_playlist"
+        android:title="Adicionar à playlist" />
+
+    <!-- E aqui também -->
+    <item
+        android:id="@+id/action_details"
+        android:title="Detalhes" />
+
+</menu>

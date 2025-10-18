@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "458608589693",
+    "project_id": "media-51e28",
+    "storage_bucket": "media-51e28.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:458608589693:android:5ce9e6cc6a87eaff52aa14",
+        "android_client_info": {
+          "package_name": "com.example.player"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBlBlXKn4EfQEOQRL0LNHtKowNInQdDkNQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

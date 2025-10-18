@@ -1,0 +1,35 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->    <style name="Base.Theme.Leitor" parent="Theme.Material3.DayNight.NoActionBar">
+    <!-- Customize your dark theme here. -->
+    <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+</style>
+
+    <!-- O tema principal "Theme.Leitor" já está aqui, então o adicionamos aqui também. -->
+    <style name="Theme.Leitor" parent="Base.Theme.Leitor" />
+
+    <!-- Estilo para os botões de controle de música (Play, Pause, etc.) -->
+    <style name="MusicControlButton" parent="Widget.AppCompat.ImageButton">
+        <!-- Define a cor do ícone (tint) para branco -->
+        <item name="android:tint">#FFFFFF</item>
+        <!-- Remove qualquer fundo padrão, mas mantém o efeito de clique (ripple) -->
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <!-- Ajusta a escala para preencher o botão sem cortar a imagem -->
+        <item name="android:scaleType">fitCenter</item>
+        <!-- Remove o preenchimento interno que pode estar "empurrando" o ícone -->
+        <item name="android:padding">0dp</item>
+    </style>
+
+    <!-- ########## ESTILO ADICIONADO PARA O SEARCHVIEW ########## -->
+    <!-- Este estilo garante que o texto e os ícones do SearchView fiquem brancos,
+         combinando com o resto do seu layout. -->
+    <style name="AppSearchViewStyle" parent="Widget.AppCompat.SearchView">
+        <!-- Cor do texto que o usuário digita -->
+        <item name="android:textColorPrimary">@android:color/white</item>
+        <!-- Cor do texto de dica ("Pesquisar músicas...") -->
+        <item name="android:textColorHint">@android:color/darker_gray</item>
+        <!-- Cor dos ícones dentro do SearchView (lupa, botão de fechar, etc.) -->
+        <item name="android:tint">@android:color/white</item>
+    </style>
+    <!-- ######################################################## -->
+
+</resources>

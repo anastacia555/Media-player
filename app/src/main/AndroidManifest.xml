@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Para Android 12 e inferior -->
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <!-- Para Android 13 e superior -->
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <!-- Para serviço em primeiro plano -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <!-- Para notificações no Android 13+ -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- ================================================ -->
+    <!-- ==        PERMISSÃO ADICIONADA ABAIXO         == -->
+    <!-- ================================================ -->
+    <!-- Permissão necessária para capturar áudio para reconhecimento -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- ================================================ -->
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Leitor">
+
+        <!-- Activity Principal (LAUNCHER) -->
+        <activity
+            android:name=".view.MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Outras Activities -->
+        <activity
+            android:name=".view.PlaylistActivity"
+            android:parentActivityName=".view.MainActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".PlaylistManagerActivity"
+            android:exported="false"
+            tools:ignore="MissingClass" />
+
+        <activity
+            android:name=".view.MusicListActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".view.PlaylistDetailsActivity"
+            android:parentActivityName=".view.PlaylistActivity"
+            android:exported="false" />
+
+        <!-- Service e Receiver -->
+        <service
+            android:name=".service.MusicService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback"
+            tools:ignore="ForegroundServicePermission">
+            <intent-filter>
+                <action android:name="androidx.media.browse.MediaBrowserService" />
+            </intent-filter>
+        </service>
+
+        <receiver
+            android:name="androidx.media.session.MediaButtonReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MEDIA_BUTTON" />
+            </intent-filter>
+        </receiver>
+    </application>
+
+</manifest>

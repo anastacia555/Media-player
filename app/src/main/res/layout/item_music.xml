@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/background_dark_blue"
+    android:foreground="?attr/selectableItemBackground"
+    android:padding="12dp">
+
+    <!-- ÍCONE PADRÃO DA MÚSICA -->
+    <ImageView
+        android:id="@+id/image_music_icon"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:src="@drawable/nota_musical"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:tint="@color/text_secondary" />
+
+    <!-- ANIMAÇÃO QUE SÓ APARECE QUANDO A MÚSICA ESTÁ TOCANDO -->
+    <ImageView
+        android:id="@+id/playing_indicator"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:src="@drawable/avd_playing_indicator"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/text_music_artist"
+        app:layout_constraintEnd_toStartOf="@+id/button_item_menu"
+        app:layout_constraintTop_toTopOf="@id/text_music_title"
+        tools:visibility="visible" />
+
+    <TextView
+        android:id="@+id/text_music_title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="8dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="@color/text_primary"
+        android:textSize="16sp"
+        app:layout_constraintEnd_toStartOf="@+id/playing_indicator"
+        app:layout_constraintStart_toEndOf="@id/image_music_icon"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="Título da Música Bem Longo Que Pode Quebrar a Linha" />
+
+    <TextView
+        android:id="@+id/text_music_artist"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="@color/text_secondary"
+        android:textSize="14sp"
+        app:layout_constraintEnd_toEndOf="@id/text_music_title"
+        app:layout_constraintStart_toStartOf="@id/text_music_title"
+        app:layout_constraintTop_toBottomOf="@id/text_music_title"
+        tools:text="Artista" />
+
+    <ImageButton
+        android:id="@+id/button_item_menu"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:src="@drawable/tres_pontos"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:tint="@color/icon_tint" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
